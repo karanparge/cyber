@@ -1,0 +1,6 @@
+{
+  "name": "AegisDecept Lab — Adaptive Cyber Deception",
+  "description": "Self-auditing, context-aware adaptive cyber deception workbench with real trained ML behaviour profiling (GBDT & Logistic Regression + K-Means anomaly detection), weighted honeypot selection S(h|b,c), hash-chained audit logs, baseline ablations, and runnable Python/Docker lab bundle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

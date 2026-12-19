@@ -1,0 +1,52 @@
+services:
+  opencanary:
+    image: thinkst/opencanary:latest
+    container_name: decoy_opencanary
+    ports:
+      - "127.0.0.1:2121:21"
+      - "127.0.0.1:8888:80"
+    volumes:
+      - ./logs/opencanary:/var/log
+    networks:
+      - deception_isolated
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: "0.25"
+
+  cowrie_ssh:
+    image: cowrie/cowrie:2.6.0
+    container_name: decoy_cowrie_ssh
+    ports:
+      - "127.0.0.1:2222:2222"
+    volumes:
+      - ./logs/cowrie:/cowrie/cowrie-git/var/log/cowrie
+    networks:
+      - deception_isolated
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: "0.50"
+
+  vuln_web_api:
+    build: ./decoys/vuln_api
+    container_name: decoy_vuln_api
+    environment:
+      - LOG_DIR=/app/logs
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./logs/vuln_api:/app/logs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    networks:
+      - deception_isolated
+    restart: unless-stopped
+    mem_limit: 256m
+    cpus: "0.25"
+
+networks:
+  deception_isolated:
+    driver: bridge
+    internal: true
